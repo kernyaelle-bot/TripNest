@@ -3,10 +3,10 @@
 
 class Database {
 
-    private $host = "sql108.infinityfree.com";
-    private $dbname = "if0_43033839_tripnest";
-    private $username = "if0_43033839";
-    private $password = "Ulli1oona";
+    private $host = "TU_SERVIDOR_MYSQL";
+    private $dbname = "TU_BASE_DE_DATOS";
+    private $username = "TU_USUARIO_MYSQL";
+    private $password = "TU_CONTRASENA_MYSQL";
 
     public function connect() {
 
