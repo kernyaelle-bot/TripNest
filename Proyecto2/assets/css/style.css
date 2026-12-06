@@ -1,0 +1,584 @@
+:root {
+    --bg: #eef4f8;
+    --surface: #ffffff;
+    --surface-soft: #f7fafc;
+    --text: #1f3147;
+    --muted: #66788a;
+    --primary: #2f76c2;
+    --primary-dark: #245b8f;
+    --primary-soft: #dcebfa;
+    --border: #d9e4ef;
+    --danger: #d9534f;
+    --shadow: 0 12px 35px rgba(30, 60, 90, 0.10);
+    --shadow-soft: 0 6px 18px rgba(30, 60, 90, 0.08);
+    --radius-xl: 26px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(47,118,194,0.08), transparent 35%),
+        linear-gradient(180deg, #f4f8fb 0%, #edf4f8 100%);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+/* =========================
+   LOGIN / REGISTRO
+========================= */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+    background:
+        linear-gradient(135deg, rgba(47,118,194,0.08), rgba(255,255,255,0.25)),
+        linear-gradient(180deg, #eef5fa 0%, #e9f1f7 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.7);
+    padding: 42px 36px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary), #62a7e6);
+}
+
+.brand {
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+}
+
+.login-card h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    min-height: 52px;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: #8bbbea;
+    box-shadow: 0 0 0 4px rgba(47,118,194,0.12) !important;
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: bold;
+    padding: 12px 18px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #4a93d7);
+    border: none;
+    color: white;
+    box-shadow: 0 8px 18px rgba(47,118,194,0.22);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2868ad, #3b85cb);
+}
+
+.btn-outline-primary {
+    color: var(--primary-dark);
+    border: 1px solid #8ab8e4;
+    background: white;
+}
+
+.btn-outline-primary:hover {
+    background: #f2f8fd;
+    color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-danger {
+    color: var(--danger);
+    border: 1px solid #e8a19e;
+    background: white;
+}
+
+.btn-outline-danger:hover {
+    background: #fff4f4;
+    color: #bf3e39;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.register-link a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.trip-navbar {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(217, 228, 239, 0.7);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 4px 18px rgba(30, 60, 90, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.trip-brand {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.trip-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trip-nav-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.trip-nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   GENERAL CONTENT
+========================= */
+
+.trip-content {
+    max-width: 1180px;
+    padding-top: 34px;
+    padding-bottom: 50px;
+}
+
+.trip-welcome {
+    background:
+        linear-gradient(135deg, rgba(33,102,176,0.92), rgba(92,162,226,0.88)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 42px 44px;
+    border-radius: 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.trip-welcome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(24,69,120,0.18), rgba(24,69,120,0.02));
+    pointer-events: none;
+}
+
+.trip-welcome > * {
+    position: relative;
+    z-index: 1;
+}
+
+.trip-welcome h1,
+#detalleTitulo {
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.trip-welcome p,
+#detalleDestino,
+#detalleFechas {
+    margin-bottom: 0;
+    color: rgba(255,255,255,0.95);
+}
+
+#detalleDestino {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+#detalleFechas {
+    font-size: 16px;
+}
+
+.trip-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.trip-heading h2 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.trip-heading p {
+    color: var(--muted);
+    margin-bottom: 0;
+    font-size: 17px;
+}
+
+.volver-viajes {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.volver-viajes:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    background: rgba(255,255,255,0.88);
+    border-radius: 22px;
+    padding: 60px 24px;
+    text-align: center;
+    border: 1px solid #e4edf5;
+    box-shadow: var(--shadow-soft);
+}
+
+.empty-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.trip-form {
+    background: rgba(255,255,255,0.93);
+    border: 1px solid #e4edf5;
+    padding: 30px;
+    border-radius: 22px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.trip-form h3 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+/* =========================
+   CARDS VIAJES / ACTIVIDADES
+========================= */
+
+.trip-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: rgba(255,255,255,0.93);
+    padding: 24px;
+    border-radius: 22px;
+    margin-bottom: 16px;
+    border: 1px solid #e7eef5;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(30, 60, 90, 0.10);
+}
+
+.trip-card-icon,
+.activity-date {
+    background: linear-gradient(180deg, #e4f0fb, #d4e8fa);
+    color: var(--primary);
+    border-radius: 18px;
+    width: 82px;
+    min-height: 82px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    text-align: center;
+}
+
+.activity-date {
+    flex-direction: column;
+    gap: 2px;
+}
+
+.activity-date strong {
+    font-size: 31px;
+    line-height: 1;
+}
+
+.activity-date small {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.trip-card-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.trip-card-info h3 {
+    font-size: 29px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.trip-card-info p {
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.trip-card-info small {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.activity-notes {
+    display: block;
+    white-space: pre-wrap;
+    margin-top: 10px;
+}
+
+.trip-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trip-actions .btn {
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+/* =========================
+   ALERTAS
+========================= */
+
+.alert {
+    border-radius: 14px;
+    border: none;
+    box-shadow: var(--shadow-soft);
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+
+#actividadNotas {
+    resize: vertical;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+    .trip-card {
+        align-items: flex-start;
+    }
+
+    .trip-actions {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .trip-navbar {
+        justify-content: center;
+    }
+
+    .trip-nav-links {
+        justify-content: center;
+    }
+
+    .trip-welcome {
+        padding: 30px 24px;
+        border-radius: 22px;
+    }
+
+    .trip-welcome h1,
+    #detalleTitulo {
+        font-size: 30px;
+    }
+
+    .trip-card {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .trip-card-icon,
+    .activity-date {
+        width: 74px;
+        min-height: 74px;
+    }
+
+    .trip-card-info h3 {
+        font-size: 24px;
+    }
+
+    .trip-card-info p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .brand {
+        font-size: 34px;
+    }
+
+    .trip-content {
+        padding-top: 20px;
+        padding-bottom: 34px;
+    }
+
+    .trip-heading {
+        align-items: stretch;
+    }
+
+    .trip-heading > .btn {
+        width: 100%;
+    }
+
+    .trip-nav-links {
+        gap: 12px;
+    }
+
+    .trip-actions .btn {
+        flex: 1;
+    }
+
+    .trip-form {
+        padding: 22px;
+    }
+}
